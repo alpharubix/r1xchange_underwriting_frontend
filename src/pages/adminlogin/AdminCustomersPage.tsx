@@ -311,7 +311,7 @@ export default function AdminCustomersPage() {
         ? !hasAnyReport
         : selectedServiceFilters.length > 0
           ? matchesSelectedService
-          : hasAnyReport;
+          : true;
 
       return (
         matchAccId &&
@@ -732,7 +732,7 @@ export default function AdminCustomersPage() {
                         setSelectedServiceFilters([]);
                         toast.info('Showing customers without any analyzed reports.');
                       } else {
-                        toast.info('Showing customers with at least one analyzed report.');
+                        toast.info('Showing all customers.');
                       }
                       setCurrentPage(1);
                     }}
@@ -742,7 +742,7 @@ export default function AdminCustomersPage() {
                 </motion.label>
               </div>
               <p className="text-[11px] text-slate-400">
-                By default, customers with at least one analyzed report are shown. Select services to require all selected reports, or choose “No Reports” to show customers without analyzed reports.
+                By default, all customers are shown. Select services to require all selected reports, or choose “No Reports” to show customers without analyzed reports.
               </p>
             </fieldset>
           </div>
